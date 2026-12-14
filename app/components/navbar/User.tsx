@@ -1,13 +1,13 @@
 "use client";
 
-import type { User } from "@prisma/client";
+import type { CurrentUser } from "@/app/actions/getCurrentUser";
 import { signOut } from "next-auth/react";
 import { redirect, useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { FaRegUser } from "react-icons/fa6";
 
 interface UserProps {
-  currentUser: User | null | undefined;
+  currentUser: CurrentUser;
 }
 
 const User: React.FC<UserProps> = ({ currentUser }) => {
@@ -19,7 +19,6 @@ const User: React.FC<UserProps> = ({ currentUser }) => {
   const menuFunc = (url:any) => {
     if(url === "logout") {
       signOut();
-      currentUser = null
       router.push('/login'); 
       setOpenMenu(false);
     } else {

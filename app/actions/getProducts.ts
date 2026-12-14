@@ -34,7 +34,7 @@ export default async function getProducts(params: IProductParams) {
       include: {
         reviews: {
           include: {
-            user: true,
+            user: { select: { name: true } },
           },
           orderBy: {
             createdDate: "desc",

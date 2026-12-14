@@ -8,6 +8,8 @@ export async function getSession() {
 }
 
 
+export type CurrentUser = Awaited<ReturnType<typeof getCurrentUser>>
+
 export async function getCurrentUser() {
     try {
         const session = await getSession()
@@ -22,11 +24,18 @@ export async function getCurrentUser() {
             }
         })
 
+        if(!currentUser) {
+            return null
+        }
+
+        // Parola özeti istemci bileşenlerine gitmemeli
+        const { hashedPassword, ...safeUser } = currentUser
+
         return {
-            ...currentUser,
-            createdAt: currentUser?.createdAt.toISOString(),
-            updatedAt: currentUser?.updatedAt.toISOString(),
-            emailVerified: currentUser?.emailVerified?.toISOString()
+            ...safeUser,
+            createdAt: currentUser.createdAt.toISOString(),
+            updatedAt: currentUser.updatedAt.toISOString(),
+            emailVerified: currentUser.emailVerified?.toISOString()
         }
 
     } catch (error) {

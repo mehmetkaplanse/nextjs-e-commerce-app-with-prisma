@@ -10,10 +10,10 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import React, { useEffect } from "react";
-import { User } from "@prisma/client";
+import type { CurrentUser } from "@/app/actions/getCurrentUser";
 
 interface LoginClientProps {
-  currentUser: User | null | undefined;
+  currentUser: CurrentUser;
 }
  
 const LoginClient: React.FC<LoginClientProps> = ({currentUser}) => {
