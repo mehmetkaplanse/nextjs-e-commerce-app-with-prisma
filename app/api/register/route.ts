@@ -15,6 +15,11 @@ export async function POST(request: Request) {
             name,
             email,
             hashedPassword
+        },
+        select: {
+            id: true,
+            name: true,
+            email: true
         }
     })
 

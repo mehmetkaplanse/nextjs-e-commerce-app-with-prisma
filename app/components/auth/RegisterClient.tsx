@@ -11,11 +11,11 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { User } from "@prisma/client";
+import type { CurrentUser } from "@/app/actions/getCurrentUser";
 import React, { useEffect } from "react";
 
 interface RegisterClientProps {
-  currentUser: User | null | undefined;
+  currentUser: CurrentUser;
 }
 
 const RegisterClient:React.FC<RegisterClientProps> = ({currentUser}) => {

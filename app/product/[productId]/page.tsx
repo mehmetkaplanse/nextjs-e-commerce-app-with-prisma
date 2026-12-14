@@ -5,9 +5,9 @@ type DetailProps = {
   productId: string
 }
 
-const Detail = async ({params}: {params: DetailProps}) => {
+const Detail = async ({params}: {params: Promise<DetailProps>}) => {
 
-    const {productId} = params;
+    const {productId} = await params;
     const product = await getProductById({productId: productId})
 
   return (

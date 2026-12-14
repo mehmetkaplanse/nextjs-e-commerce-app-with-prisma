@@ -15,7 +15,7 @@ export default async function getProductById(params: IParams) {
       include: {
         reviews: {
           include: {
-            user: true,
+            user: { select: { name: true } },
           },
           orderBy: {
             createdDate: "desc",

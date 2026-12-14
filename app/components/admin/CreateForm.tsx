@@ -22,7 +22,7 @@ import {
   getDownloadURL,
 } from "firebase/storage";
 import firebaseApp from "@/libs/firebase";
-const { v4: uuidv4 } = require('uuid');
+import { v4 as uuidv4 } from "uuid";
 
 const CreateForm = () => {
   const router = useRouter();
@@ -75,7 +75,10 @@ const CreateForm = () => {
   });
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
-    console.log("data", data);
+    if (!img) {
+      toast.error("Lütfen bir ürün görseli seçin.");
+      return;
+    }
 
     let uploadedImg;
 
